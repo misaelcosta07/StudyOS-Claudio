@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyOS — Concursos Públicos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     SIDEBAR
+════════════════════════════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <rect width="28" height="28" rx="8" fill="var(--accent)"/>
+      <path d="M7 14h14M7 9h9M7 19h11" stroke="#0a0a0f" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+    <span>StudyOS</span>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+        <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+      </svg>
+      Dashboard
+    </a>
+    <a class="nav-item" data-page="planner" onclick="navigate('planner')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
+        <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+      </svg>
+      Planejamento
+    </a>
+    <a class="nav-item" data-page="weekly" onclick="navigate('weekly')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M21 7H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1z"/>
+        <path d="M16 2v5M8 2v5M3 12h18"/>
+      </svg>
+      Semana
+    </a>
+    <a class="nav-item" data-page="subjects" onclick="navigate('subjects')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+      </svg>
+      Matérias
+    </a>
+    <a class="nav-item" data-page="pomodoro" onclick="navigate('pomodoro')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+      </svg>
+      Pomodoro
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="motivational" id="motivationalMsg"></div>
+  </div>
+</aside>
+
+<!-- MOBILE TOGGLE -->
+<button class="menu-toggle" onclick="toggleSidebar()">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+    <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+  </svg>
+</button>
+
+<!-- ═══════════════════════════════════════════
+     MAIN CONTENT
+════════════════════════════════════════════ -->
+<main class="main-content" id="mainContent">
+
+  <!-- ── DASHBOARD ── -->
+  <section class="page active" id="page-dashboard">
+    <header class="page-header">
+      <div>
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-sub" id="todayDate"></p>
+      </div>
+    </header>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(99,220,133,0.12)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Horas Estudadas</span>
+          <span class="stat-value" id="statHours">0h 00m</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(99,160,255,0.12)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Matérias Hoje</span>
+          <span class="stat-value" id="statSubjects">0</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(255,185,82,0.12)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Tarefas Concluídas</span>
+          <span class="stat-value" id="statDone">0</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:rgba(255,100,130,0.12)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Progresso Diário</span>
+          <span class="stat-value" id="statProgress">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Daily progress bar -->
+    <div class="card progress-card">
+      <div class="card-header-row">
+        <span class="card-title">Progresso do Dia</span>
+        <span class="badge" id="progressBadge">0 / 0 blocos</span>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="dailyProgressBar" style="width:0%"></div>
+      </div>
+      <div class="progress-labels">
+        <span>Início</span><span id="progressPct">0%</span><span>Meta</span>
+      </div>
+    </div>
+
+    <!-- Today blocks summary -->
+    <div class="card">
+      <div class="card-header-row">
+        <span class="card-title">Blocos de Hoje</span>
+        <button class="btn-ghost" onclick="navigate('planner')">Ver todos →</button>
+      </div>
+      <div id="dashBlocks" class="dash-blocks"></div>
+    </div>
+
+    <!-- Subject progress -->
+    <div class="card">
+      <span class="card-title">Tempo por Matéria</span>
+      <div id="subjectBars" class="subject-bars"></div>
+    </div>
+  </section>
+
+  <!-- ── PLANEJAMENTO ── -->
+  <section class="page" id="page-planner">
+    <header class="page-header">
+      <div>
+        <h1 class="page-title">Planejamento Diário</h1>
+        <p class="page-sub">Organize seus blocos de estudo</p>
+      </div>
+      <button class="btn-primary" onclick="openBlockModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Novo Bloco
+      </button>
+    </header>
+
+    <!-- Filter -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all" onclick="filterBlocks('all', this)">Todos</button>
+      <button class="filter-btn" data-filter="pendente" onclick="filterBlocks('pendente', this)">Pendentes</button>
+      <button class="filter-btn" data-filter="em andamento" onclick="filterBlocks('em andamento', this)">Em Andamento</button>
+      <button class="filter-btn" data-filter="concluído" onclick="filterBlocks('concluído', this)">Concluídos</button>
+    </div>
+
+    <div id="blocksList" class="blocks-list"></div>
+  </section>
+
+  <!-- ── SEMANA ── -->
+  <section class="page" id="page-weekly">
+    <header class="page-header">
+      <div>
+        <h1 class="page-title">Agenda Semanal</h1>
+        <p class="page-sub">Visualize e planeje sua semana</p>
+      </div>
+    </header>
+
+    <!-- Weekly progress -->
+    <div class="card progress-card" style="margin-bottom:1.5rem">
+      <div class="card-header-row">
+        <span class="card-title">Progresso Semanal</span>
+        <span class="badge" id="weekProgressBadge">0%</span>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="weekProgressBar" style="width:0%;background:var(--blue)"></div>
+      </div>
+    </div>
+
+    <div class="week-grid" id="weekGrid"></div>
+  </section>
+
+  <!-- ── MATÉRIAS ── -->
+  <section class="page" id="page-subjects">
+    <header class="page-header">
+      <div>
+        <h1 class="page-title">Matérias</h1>
+        <p class="page-sub">Gerencie suas disciplinas de estudo</p>
+      </div>
+      <button class="btn-primary" onclick="openSubjectModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Nova Matéria
+      </button>
+    </header>
+    <div id="subjectsList" class="subjects-grid"></div>
+  </section>
+
+  <!-- ── POMODORO ── -->
+  <section class="page" id="page-pomodoro">
+    <header class="page-header">
+      <div>
+        <h1 class="page-title">Pomodoro</h1>
+        <p class="page-sub">Foco total, resultados reais</p>
+      </div>
+    </header>
+
+    <div class="pomodoro-layout">
+      <div class="card pomodoro-card">
+        <div class="pomo-mode-tabs">
+          <button class="pomo-tab active" onclick="setPomoMode('focus',this)">Foco</button>
+          <button class="pomo-tab" onclick="setPomoMode('short',this)">Pausa Curta</button>
+          <button class="pomo-tab" onclick="setPomoMode('long',this)">Pausa Longa</button>
+        </div>
+
+        <div class="pomo-ring-wrap">
+          <svg class="pomo-ring" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle class="ring-bg" cx="100" cy="100" r="85"/>
+            <circle class="ring-progress" id="pomoRing" cx="100" cy="100" r="85"
+              stroke-dasharray="534" stroke-dashoffset="0"/>
+          </svg>
+          <div class="pomo-time" id="pomoTime">25:00</div>
+          <div class="pomo-label" id="pomoLabel">Hora de focar!</div>
+        </div>
+
+        <div class="pomo-controls">
+          <button class="btn-pomo-secondary" onclick="resetPomodoro()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.5"/></svg>
+          </button>
+          <button class="btn-pomo-primary" id="pomoBtn" onclick="togglePomodoro()">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" id="pomoIcon"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </button>
+          <button class="btn-pomo-secondary" onclick="skipPomodoro()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+          </button>
+        </div>
+
+        <div class="pomo-session-select">
+          <label>Registrar para:</label>
+          <select id="pomoSubjectSelect"></select>
+        </div>
+
+        <div class="pomo-dots" id="pomoDots"></div>
+      </div>
+
+      <div class="pomodoro-side">
+        <div class="card">
+          <span class="card-title">Sessões de Hoje</span>
+          <div id="pomoSessions" class="pomo-sessions-list"></div>
+        </div>
+        <div class="card">
+          <span class="card-title">Dicas de Produtividade</span>
+          <ul class="tips-list">
+            <li>Elimine distrações antes de começar</li>
+            <li>Defina uma meta clara para cada sessão</li>
+            <li>Use a pausa para se alongar ou beber água</li>
+            <li>A cada 4 pomodoros, faça uma pausa longa</li>
+            <li>Revise o que aprendeu ao final do dia</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══════════════════════════════════════════
+     MODALS
+════════════════════════════════════════════ -->
+
+<!-- Block Modal -->
+<div class="modal-overlay" id="blockModal" onclick="closeOnOverlay(event,'blockModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="blockModalTitle">Novo Bloco</h2>
+      <button class="modal-close" onclick="closeModal('blockModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Início</label>
+          <input type="time" id="blockStart" value="08:00" />
+        </div>
+        <div class="form-group">
+          <label>Fim</label>
+          <input type="time" id="blockEnd" value="10:00" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Matéria</label>
+        <select id="blockSubject"></select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Tipo</label>
+          <select id="blockType">
+            <option value="teoria">Teoria</option>
+            <option value="revisão">Revisão</option>
+            <option value="questões">Questões</option>
+            <option value="resumo">Resumo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select id="blockStatus">
+            <option value="pendente">Pendente</option>
+            <option value="em andamento">Em Andamento</option>
+            <option value="concluído">Concluído</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Dia da Semana</label>
+        <select id="blockDay">
+          <option value="0">Segunda-feira</option>
+          <option value="1">Terça-feira</option>
+          <option value="2">Quarta-feira</option>
+          <option value="3">Quinta-feira</option>
+          <option value="4">Sexta-feira</option>
+          <option value="5">Sábado</option>
+          <option value="6">Domingo</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Notas (opcional)</label>
+        <textarea id="blockNotes" rows="2" placeholder="Capítulos, exercícios, links..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="closeModal('blockModal')">Cancelar</button>
+      <button class="btn-primary" onclick="saveBlock()">Salvar Bloco</button>
+    </div>
+  </div>
+</div>
+
+<!-- Subject Modal -->
+<div class="modal-overlay" id="subjectModal" onclick="closeOnOverlay(event,'subjectModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="subjectModalTitle">Nova Matéria</h2>
+      <button class="modal-close" onclick="closeModal('subjectModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Nome da Matéria</label>
+        <input type="text" id="subjectName" placeholder="Ex: Direito Constitucional" />
+      </div>
+      <div class="form-group">
+        <label>Cor</label>
+        <div class="color-grid" id="colorGrid"></div>
+      </div>
+      <div class="form-group">
+        <label>Ícone / Emoji</label>
+        <div class="emoji-grid" id="emojiGrid"></div>
+      </div>
+      <div class="form-group">
+        <label>Meta semanal (horas)</label>
+        <input type="number" id="subjectGoal" min="1" max="40" value="10" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="closeModal('subjectModal')">Cancelar</button>
+      <button class="btn-primary" onclick="saveSubject()">Salvar Matéria</button>
+    </div>
+  </div>
+</div>
+
+<!-- Copy Day Modal -->
+<div class="modal-overlay" id="copyModal" onclick="closeOnOverlay(event,'copyModal')">
+  <div class="modal" style="max-width:400px">
+    <div class="modal-header">
+      <h2>Copiar Rotina</h2>
+      <button class="modal-close" onclick="closeModal('copyModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p style="color:var(--text-muted);margin-bottom:1rem">Selecione os dias para onde copiar:</p>
+      <div class="day-check-grid" id="dayCopyGrid"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="closeModal('copyModal')">Cancelar</button>
+      <button class="btn-primary" onclick="confirmCopy()">Copiar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
